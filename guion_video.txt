@@ -1,0 +1,38 @@
+GUION DE VIDEO · DENNIS UQUILLAS · DURACIÓN OBJETIVO 4:45–5:00
+Mantener el rostro visible durante toda la grabación. No leer las indicaciones entre corchetes. Abrir el notebook ya ejecutado y ampliar gráficos para que se lean.
+
+00:00–00:30 · Presentación
+[Mostrar título y celda de código 2.]
+Soy Dennis Uquillas. Construí un dataset sintético de 600 empleados para estudiar la renuncia en los próximos seis meses. Incluí diez características laborales. La antigüedad respeta la edad y el salario depende de un nivel de puesto. La satisfacción baja, las horas extra y la falta de ascenso elevan la probabilidad de renuncia. Estos resultados demuestran un procedimiento; todavía no validan un sistema para empleados reales.
+
+00:30–01:00 · Distribución y boxplots
+[Mostrar salida gráfica de celda 3, distribución y boxplots.]
+Hay 437 permanencias y 163 renuncias: cerca de 73 y 27 por ciento. Es un desbalance moderado. Los salarios medianos son parecidos, alrededor de 1605 y 1612 dólares. La satisfacción mediana baja de cuatro a tres entre quienes renuncian. Por eso el salario solo separa poco, mientras que satisfacción muestra una señal más clara.
+
+01:00–01:30 · Correlaciones
+[Ampliar heatmap de celda 3 y señalar la fila Renuncia.]
+Las tres relaciones más fuertes con renuncia son satisfacción, menos 0.466; horas extra, 0.268; y ascenso, menos 0.237. Son coherentes con mis reglas. También existen variables relacionadas entre sí, como antigüedad y salario. Estas correlaciones describen los datos generados y no prueban causalidad.
+
+01:30–02:00 · Importancias y comparación
+[Mostrar importancias de celda 7 y tabla de celda 5.]
+En Random Forest, satisfacción es la variable más importante, con aproximadamente 0.1995. En Gradient Boosting comparo el reparto que muestra su gráfico. La importancia puede repartirse entre variables correlacionadas. Entre los modelos base, Gradient Boosting tiene el mayor F1 de prueba, 0.480. Sin embargo, seleccioné Logística por su mejor F1 en validación cruzada de entrenamiento: 0.581, evitando escoger por los resultados de prueba.
+
+02:00–02:30 · Pregunta 1, curva ROC
+[Ejecutar celda de código 6; señalar las curvas y leyenda.]
+Aquí el AUC de Logística base es 0.836, frente a 0.791 de Random Forest y 0.801 de Gradient Boosting. Cuando una curva está más arriba a la misma tasa de falsos positivos, detecta más renuncias. Las curvas pueden cruzarse: el AUC compara el área global y no garantiza superioridad en cada umbral. La mayor área de Logística no implica mayor F1 al umbral de 0.5.
+
+02:30–03:00 · Pregunta 2, StandardScaler
+[Señalar celda de código 4: Pipeline, StandardScaler y cross_val_score.]
+En este Pipeline está StandardScaler. Calcula media y desviación únicamente en entrenamiento, y transforma prueba con esos valores. Durante la validación cruzada se vuelve a ajustar dentro de cada fold. Así no anticipo información del grupo evaluado. Es especialmente útil para la regularización de Logística; los árboles conservan el orden de los valores y no requieren estrictamente este escalado.
+
+03:00–03:30 · Pregunta 3, matriz de confusión
+[Mostrar confusion_optimizado, salida de celda 8. Señalar filas reales y columnas predichas.]
+En Logística optimizada, arriba a la izquierda hay 70 permanencias correctamente identificadas. Arriba a la derecha, 17 personas que permanecen generan falsas alertas. Abajo a la izquierda, nueve renuncias pasan inadvertidas. Abajo a la derecha, 24 renuncias se identifican correctamente. Así detecto 24 de 33 renuncias, un Recall de 0.727, con Precisión de 0.585.
+
+03:30–04:00 · Pregunta 4, Accuracy del 95 por ciento
+[Mostrar tabla final de celda 8 y distribución de celda 3.]
+Un 95 por ciento de Accuracy no bastaría para confiar. Podría ocultar una clase minoritaria mal detectada, fuga de información o datos poco representativos. Aquí predecir siempre permanencia ya obtiene 72.5 por ciento en prueba y no identifica ninguna renuncia. Mi optimizado logra Accuracy de 0.783, F1 de 0.649 y AUC de 0.831. Necesito evaluar todas esas métricas y los costos de los errores.
+
+04:00–05:00 · Conclusión
+[Señalar parámetros, tabla base versus optimizado y medias CV en celda 8.]
+Probé 16 combinaciones con cinco folds, ochenta ajustes. Varié C, ponderación de clases y tolerancia. La mejor combinación fue C igual a 0.1, balanced y tolerancia 0.0001. El F1 de validación pasó de 0.581 a 0.627. En prueba, el F1 pasó de 0.367 a 0.649 y detecté 24 renuncias en lugar de nueve. A cambio, las falsas alertas subieron de siete a diecisiete y el AUC bajó ligeramente. No afirmo significancia estadística con una sola partición. Recomiendo Logística optimizada para esta demostración por su equilibrio y sencillez. Antes de utilizarla en una empresa, comprobaría datos reales, calibración, equidad y costos, y usaría las alertas para ofrecer apoyo voluntario. Mi notebook conserva las métricas, gráficos y reglas necesarias para reproducir el trabajo.

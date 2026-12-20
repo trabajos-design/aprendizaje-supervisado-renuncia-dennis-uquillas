@@ -1,0 +1,122 @@
+{
+  "n": 600,
+  "clases": {
+    "0": 437,
+    "1": 163
+  },
+  "correlaciones": {
+    "satisfaccion_laboral": -0.4660925144192796,
+    "horas_extra_semana": 0.2676653936005044,
+    "tiene_ascenso_ultimos_2_años": -0.23733447177186467
+  },
+  "mejor": "Logistica",
+  "cv_media": 0.5807367568071482,
+  "cv_std": 0.07717235459900462,
+  "cv_folds": [
+    0.6382978723404256,
+    0.5333333333333333,
+    0.5581395348837209,
+    0.4782608695652174,
+    0.6956521739130435
+  ],
+  "grid": {
+    "modelo__C": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "modelo__class_weight": [
+      null,
+      "balanced"
+    ],
+    "modelo__tol": [
+      0.0001,
+      0.001
+    ]
+  },
+  "params": {
+    "modelo__C": 0.1,
+    "modelo__class_weight": "balanced",
+    "modelo__tol": 0.0001
+  },
+  "cv_optimizado": 0.6265260994139926,
+  "sensibilidad": {
+    "modelo__C": {
+      "medias": {
+        "0.01": 0.4558451749745559,
+        "0.1": 0.6000741432062942,
+        "1.0": 0.6002391997686171,
+        "10.0": 0.6011897150840162
+      },
+      "amplitud": 0.1453445401094603
+    },
+    "modelo__class_weight": {
+      "medias": {
+        "None": 0.5057094090241908,
+        "balanced": 0.622964707492551
+      },
+      "amplitud": 0.11725529846836014
+    },
+    "modelo__tol": {
+      "medias": {
+        "0.0001": 0.5640866320009114,
+        "0.001": 0.5645874845158303
+      },
+      "amplitud": 0.0005008525149189369
+    }
+  },
+  "matrices": {
+    "Logistica": [
+      [
+        80,
+        7
+      ],
+      [
+        24,
+        9
+      ]
+    ],
+    "RandomForest": [
+      [
+        82,
+        5
+      ],
+      [
+        22,
+        11
+      ]
+    ],
+    "GradientBoosting": [
+      [
+        82,
+        5
+      ],
+      [
+        21,
+        12
+      ]
+    ]
+  },
+  "cm_optimizado": [
+    [
+      70,
+      17
+    ],
+    [
+      9,
+      24
+    ]
+  ],
+  "rf_variable": "satisfaccion_laboral",
+  "medianas": {
+    "salario_mensual": {
+      "0": 1605.07,
+      "1": 1612.49
+    },
+    "satisfaccion_laboral": {
+      "0": 4.0,
+      "1": 3.0
+    }
+  }
+}
