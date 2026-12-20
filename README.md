@@ -51,7 +51,7 @@ La recuperación de renuncias mejora al ponderar clases, a costa de más falsas 
 ## Entrega pendiente del estudiante
 
 1. Grabar el video de 4–5 minutos con rostro visible todo el tiempo, siguiendo el guion y practicando el ritmo antes de grabar. Las marcas son aproximadas.
-2. Publicar el video y el código, reemplazar ambos marcadores en el DOCX con enlaces reales y exportar otra vez el PDF. Revisar los permisos de acceso y la paginación. El proyecto no se ha publicado automáticamente y no se inventó ningún enlace.
+2. Publicar el video, reemplazar su marcador en el DOCX con el enlace real y exportar otra vez el PDF. Revisar permisos de acceso y paginación. El código ya está publicado en el repositorio indicado abajo y su enlace figura en el informe.
 
 La carátula conserva los logotipos y composición originales. Se cambió el tema a Aprendizaje Supervisado y la asignatura a Base de Conocimiento usando la consigna. Se conservaron carrera, paralelo, autor, ciudad y año de la plantilla. El cuerpo utiliza texto negro y gráficos de color claro para conservar contraste.
 
